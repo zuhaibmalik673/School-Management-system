@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* ===== ICE BLUE BRAND PALETTE =====
+     indigo / fuchsia / purple / violet utilities remapped to
+     icy sky-blue / cyan / ice tones so the whole app turns ice blue. */
+
+  /* indigo → sky blue */
+  --color-indigo-50: #f0f9ff;
+  --color-indigo-100: #e0f2fe;
+  --color-indigo-200: #bae6fd;
+  --color-indigo-300: #7dd3fc;
+  --color-indigo-400: #38bdf8;
+  --color-indigo-500: #0ea5e9;
+  --color-indigo-600: #0284c7;
+  --color-indigo-700: #0369a1;
+  --color-indigo-800: #075985;
+  --color-indigo-900: #0c4a6e;
+  --color-indigo-950: #082f49;
+
+  /* fuchsia → icy cyan */
+  --color-fuchsia-50: #ecfeff;
+  --color-fuchsia-100: #cffafe;
+  --color-fuchsia-200: #a5f3fc;
+  --color-fuchsia-300: #67e8f9;
+  --color-fuchsia-400: #22d3ee;
+  --color-fuchsia-500: #06b6d4;
+  --color-fuchsia-600: #0891b2;
+  --color-fuchsia-700: #0e7490;
+  --color-fuchsia-800: #155e75;
+  --color-fuchsia-900: #164e63;
+  --color-fuchsia-950: #083344;
+
+  /* purple → bright ice blue */
+  --color-purple-50: #eff6ff;
+  --color-purple-100: #dbeafe;
+  --color-purple-200: #bfdbfe;
+  --color-purple-300: #93c5fd;
+  --color-purple-400: #60a5fa;
+  --color-purple-500: #3b82f6;
+  --color-purple-600: #2563eb;
+  --color-purple-700: #1d4ed8;
+  --color-purple-800: #1e40af;
+  --color-purple-900: #1e3a8a;
+  --color-purple-950: #172554;
+
+  /* violet → frost cyan */
+  --color-violet-50: #f0fdff;
+  --color-violet-100: #e0faff;
+  --color-violet-200: #b9f3fe;
+  --color-violet-300: #7deafd;
+  --color-violet-400: #35dcf9;
+  --color-violet-500: #0ac0e0;
+  --color-violet-600: #009bbf;
+  --color-violet-700: #017c9b;
+  --color-violet-800: #07637c;
+  --color-violet-900: #0c5268;
+  --color-violet-950: #063544;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background: #eef8fd;
+}
+
+/* ---------- Ice blue custom scrollbars ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(56 189 248 / 0.45) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgb(56 189 248 / 0.45);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- Ice backgrounds ---------- */
+.bg-ice {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(125, 234, 253, 0.35), transparent 60%),
+    radial-gradient(1000px 500px at -10% 110%, rgba(147, 197, 253, 0.35), transparent 55%),
+    linear-gradient(160deg, #f2fafd 0%, #e8f6fb 35%, #eef9ff 65%, #f0f9ff 100%);
+}
+
+.bg-ice-deep {
+  background:
+    radial-gradient(900px 480px at 80% 0%, rgba(56, 189, 248, 0.25), transparent 55%),
+    linear-gradient(160deg, #e3f4fb 0%, #d7eff9 45%, #e5f6fd 100%);
+}
+
+/* ---------- Glass surfaces ---------- */
+.glass {
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+.glass-strong {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+.glass-dark {
+  background: rgba(8, 47, 73, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(125, 234, 253, 0.22);
+}
+
+.shadow-soft {
+  box-shadow: 0 12px 44px -14px rgba(2, 132, 199, 0.18);
+}
+.shadow-ice {
+  box-shadow: 0 18px 60px -18px rgba(6, 182, 212, 0.35);
+}
+
+/* ---------- Animations ---------- */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-left {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-right {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(26px, -38px) scale(1.08); }
+  66% { transform: translate(-20px, 22px) scale(0.94); }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-22px) rotate(2deg); }
+}
+@keyframes pop-check {
+  0% { transform: scale(0) rotate(-30deg); }
+  60% { transform: scale(1.15) rotate(6deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes shine {
+  100% { transform: translateX(250%); }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in { animation: fade-in 0.3s ease both; }
+.animate-fade-up { animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-fade-left { animation: fade-left 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-fade-right { animation: fade-right 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-pop-in { animation: pop-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-scale-in { animation: scale-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-gradient-x { background-size: 200% 200%; animation: gradient-x 6s ease infinite; }
+.animate-blob { animation: blob 14s ease-in-out infinite; }
+.animate-float { animation: float-y 5.5s ease-in-out infinite; }
+.animate-float-slow { animation: float-slow 8s ease-in-out infinite; }
+.animate-pop-check { animation: pop-check 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-pulse-ring { animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+.animate-wiggle { animation: wiggle 1.4s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 16s linear infinite; }
+
+.text-gradient {
+  background-image: linear-gradient(92deg, #38bdf8 0%, #22d3ee 45%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+}
+.btn-shine:hover::after {
+  left: 130%;
+}
+
+.btn-glow {
+  box-shadow: 0 14px 38px -12px rgba(6, 182, 212, 0.55);
+}
+
+/* Animated gradient border */
+.gradient-border {
+  position: relative;
+  background: linear-gradient(135deg, #38bdf8, #22d3ee, #60a5fa, #38bdf8);
+  background-size: 300% 300%;
+  animation: gradient-x 8s ease infinite;
+  padding: 1.5px;
+  border-radius: 1.5rem;
+}
+.gradient-border > * {
+  border-radius: calc(1.5rem - 1.5px);
+}
+
+/* Frosty pattern overlay */
+.frost-grid {
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+.dragging {
+  opacity: 0.4;
+  transform: rotate(2deg);
+}
+
+/* ---------- Print styles ---------- */
+@media print {
+  body {
+    background: #fff !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #print-root,
+  #print-root * {
+    visibility: visible;
+  }
+  #print-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #fff;
+    padding: 24px;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
